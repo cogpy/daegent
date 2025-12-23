@@ -1,0 +1,54 @@
+# Cloudflare Workers/Pages Configuration for Daegent
+# Ontogenesis Engine - Self-Generating Cognitive Architecture
+
+name = "daegent"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Pages configuration
+pages_build_output_dir = "./build/client"
+
+# Worker configuration (for SSR)
+main = "./build/server/index.js"
+
+# Environment variables (non-sensitive)
+[vars]
+NODE_ENV = "production"
+
+# KV Namespaces (if needed for session storage, etc.)
+# [[kv_namespaces]]
+# binding = "SESSION_KV"
+# id = "your-kv-namespace-id"
+
+# D1 Databases (if using SQLite)
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "daegent-db"
+# database_id = "your-d1-database-id"
+
+# R2 Buckets (if using object storage)
+# [[r2_buckets]]
+# binding = "BUCKET"
+# bucket_name = "daegent-assets"
+
+# Durable Objects (if using stateful workers)
+# [[durable_objects.bindings]]
+# name = "CHAT_ROOM"
+# class_name = "ChatRoom"
+
+# AI binding (for Workers AI)
+# [ai]
+# binding = "AI"
+
+# Development settings
+[dev]
+port = 8788
+local_protocol = "http"
+
+# Production environment overrides
+[env.production]
+name = "daegent"
+
+# Preview/staging environment
+[env.preview]
+name = "daegent-preview"
